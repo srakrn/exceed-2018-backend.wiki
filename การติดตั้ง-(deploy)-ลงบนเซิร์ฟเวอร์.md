@@ -73,4 +73,43 @@ php artisan key:generate
 
 เปิดไฟล์ `.env` อีกครั้ง บรรทัด `APP_KEY` ควรเป็นสตริง base64 สุ่มๆ
 
-(เดี๋ยวมาเขียนต่อ)
+# จัดเตรียมฐานข้อมูล
+
+รันคำสั่งสองคำสั่งด้านล่างเพื่อจัดเตรียมฐานข้อมูล
+
+```
+php artisan migrate
+php artisan db:seed --class=PreferencesTableSeeder
+```
+
+# ทดลองรัน
+
+ทดลองรัน test server ด้วยคำสั่งด้านล่าง
+
+```
+php artisan serve
+```
+
+ณ ตอนนี้ backend ควรจะเข้าได้ตามปกติ
+
+__หากขี้เกียจพอ จะหยุดตั้งแต่ขั้นตอนนี้เลยก็ได้__ ให้ใช้ตัวจัดการ process ของลินุกซ์ (เช่น `tmux`, `screen`, `nohup`) ในการรัน test server ไว้เป็น background process แต่หากอยากให้เนี้ยบจริงๆ ก็สามารถที่จะรันผ่าน Apache ได้
+
+# การตั้งค่า Apache
+
+```
+<VirtualHost *:80>
+	Servername YOUR_SERVER_URL
+
+	ServerAdmin administrator@YOUR_DOMAIN
+	DocumentRoot /var/www/exceed-2018-backend/public
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+<directory /var/www/exceed-2018-backend>
+	AllowOverride all
+        Require all granted
+        Options +followsymlinks 
+</directory>
+```
