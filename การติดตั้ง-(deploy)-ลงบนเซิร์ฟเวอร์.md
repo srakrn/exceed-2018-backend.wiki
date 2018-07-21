@@ -96,9 +96,11 @@ __หากขี้เกียจพอ จะหยุดตั้งแต�
 
 # การตั้งค่า Apache
 
+ให้ทำการเพิ่ม `VirtualHost` ดังกล่าวใส่ใน configuration files ของ Apache (โดยปกติจะอยู่ที่ `/etc/apache2/sites-available/000-default.conf`
+
 ```
 <VirtualHost *:80>
-	Servername YOUR_SERVER_URL
+	ServerName YOUR_SERVER_URL
 
 	ServerAdmin administrator@YOUR_DOMAIN
 	DocumentRoot /var/www/exceed-2018-backend/public
@@ -112,4 +114,16 @@ __หากขี้เกียจพอ จะหยุดตั้งแต�
         Require all granted
         Options +followsymlinks 
 </directory>
+```
+
+เสร็จแล้วทำ syntax check ซึ่งไม่ควรจะขึ้น error
+
+```
+sudo apachectl syntaxcheck
+```
+
+หากไม่ขึ้น error ให้ทำการรีโหลด Apache
+
+```
+sudo service apache2 reload
 ```
